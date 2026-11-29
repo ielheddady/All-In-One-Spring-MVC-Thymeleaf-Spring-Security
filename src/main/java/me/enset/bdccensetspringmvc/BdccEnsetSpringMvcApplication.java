@@ -17,25 +17,27 @@ public class BdccEnsetSpringMvcApplication {
     @Bean
     public CommandLineRunner start(ProductRepository productRepository) {
         return args -> {
-            productRepository.save(Product.builder()
-                    .name("Computer")
-                    .price(5400)
-                    .quantity(12)
-                    .build());
-            productRepository.save(Product.builder()
-                    .name("Printer")
-                    .price(1200)
-                    .quantity(11)
-                    .build());
-            productRepository.save(Product.builder()
-                    .name("Smart Phone")
-                    .price(12000)
-                    .quantity(33)
-                    .build());
-            productRepository.findAll().forEach(p->{
-                System.out.println(p.toString());
-            });
+            if (productRepository.count() == 0) {
+                productRepository.save(Product.builder()
+                        .name("Computer")
+                        .price(5400)
+                        .quantity(12)
+                        .build());
+
+                productRepository.save(Product.builder()
+                        .name("Printer")
+                        .price(1200)
+                        .quantity(11)
+                        .build());
+
+                productRepository.save(Product.builder()
+                        .name("Smart Phone")
+                        .price(12000)
+                        .quantity(33)
+                        .build());
+            }
+
+            productRepository.findAll().forEach(System.out::println);
         };
     }
-
 }
