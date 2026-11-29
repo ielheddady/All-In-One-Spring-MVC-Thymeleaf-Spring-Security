@@ -1,9 +1,20 @@
 # All-In-One-Spring-MVC-Thymeleaf-Spring-Security
-Étape 1 : projet Spring Boot créé avec Maven et les dépendances du TP.
-Étape 2 : entité Product (nom, prix, quantité) avec validation.
-Étape 3 : interface ProductRepository qui étend JpaRepository.
+### Étape 1 
+- Ajout du layout Thymeleaf.
+- Intégration de Bootstrap.
+- Affichage sous forme de tableau.
+- Suppression d'un produit par formulaire POST.
+-projet Spring Boot créé avec Maven et les dépendances du TP.
+-entité Product (nom, prix, quantité) avec validation.
+-interface ProductRepository qui étend JpaRepository.
 ### Vérification
 
 Au démarrage, les trois produits sont affichés dans la console :
 
 ![Produits affichés dans la console](captures/console-produits.png)
+### Étape 2 — Layout, Bootstrap et suppression
+
+- Ajout du layout Thymeleaf.
+- Intégration de Bootstrap.
+- Affichage sous forme de tableau.
+- Suppression d'un produit par formulaire POST.
