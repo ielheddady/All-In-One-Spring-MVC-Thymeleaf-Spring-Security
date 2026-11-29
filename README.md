@@ -29,3 +29,10 @@ Au démarrage, les trois produits sont affichés dans la console :
 - Recherche par nom, sans distinction majuscule/minuscule.
 - Formulaire de modification.
 - Mise à jour des données existantes.
+### Étape 5 — Sécurité
+
+- Configuration d'une chaîne de filtres Spring Security.
+- Page de connexion personnalisée.
+- Compte de démonstration en mémoire.
+- Protection des fonctionnalités.
+- Déconnexion.
