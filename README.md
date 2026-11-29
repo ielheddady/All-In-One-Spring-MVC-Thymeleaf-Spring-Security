@@ -18,3 +18,9 @@ Au démarrage, les trois produits sont affichés dans la console :
 - Intégration de Bootstrap.
 - Affichage sous forme de tableau.
 - Suppression d'un produit par formulaire POST.
+### Étape 3 — Ajout et validation
+
+- Formulaire d'ajout.
+- Validation avec `@Valid` et `BindingResult`.
+- Affichage des erreurs dans Thymeleaf.
+- Enregistrement avec Spring Data JPA.

@@ -1,28 +1,61 @@
 <!DOCTYPE html>
-<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
 <head>
-    <meta charset="UTF-8">
     <title>Liste des produits</title>
 </head>
 <body>
-<h1>Liste des produits</h1>
-<table border="1">
-    <thead>
-    <tr>
-        <th>ID</th>
-        <th>Nom</th>
-        <th>Prix</th>
-        <th>Quantité</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr th:each="p : ${productList}">
-        <td th:text="${p.id}"></td>
-        <td th:text="${p.name}"></td>
-        <td th:text="${p.price}"></td>
-        <td th:text="${p.quantity}"></td>
-    </tr>
-    </tbody>
-</table>
+<section layout:fragment="content">
+    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+        <h1 class="h3 mb-0">Liste des produits</h1>
+        <a th:href="@{/products/new}" class="btn btn-primary">Ajouter un produit</a>
+        <span class="badge text-bg-primary"
+              th:text="${#lists.size(productList)} + ' produit(s)'">0 produit</span>
+    </div>
+
+    <div th:if="${successMessage}" class="alert alert-success"
+         th:text="${successMessage}"></div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-striped table-hover align-middle mb-0">
+                    <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nom</th>
+                        <th>Prix</th>
+                        <th>Quantité</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:if="${#lists.isEmpty(productList)}">
+                        <td colspan="5" class="text-center text-muted py-4">
+                            Aucun produit trouvé.
+                        </td>
+                    </tr>
+                    <tr th:each="p : ${productList}">
+                        <td th:text="${p.id}"></td>
+                        <td th:text="${p.name}"></td>
+                        <td th:text="${#numbers.formatDecimal(p.price, 1, 2)}"></td>
+                        <td th:text="${p.quantity}"></td>
+                        <td>
+                            <form th:action="@{/admin/delete(id=${p.id})}" method="post"
+                                  onsubmit="return confirm('Confirmer la suppression ?');">
+                                <button type="submit" class="btn btn-sm btn-danger">
+                                    Supprimer
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
 </body>
 </html>
