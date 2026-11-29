@@ -8,15 +8,25 @@
 </head>
 <body>
 <section layout:fragment="content">
-    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
         <h1 class="h3 mb-0">Liste des produits</h1>
         <a th:href="@{/products/new}" class="btn btn-primary">Ajouter un produit</a>
-        <span class="badge text-bg-primary"
-              th:text="${#lists.size(productList)} + ' produit(s)'">0 produit</span>
     </div>
 
     <div th:if="${successMessage}" class="alert alert-success"
          th:text="${successMessage}"></div>
+
+    <form th:action="@{/index}" method="get" class="row g-2 mb-3">
+        <div class="col-sm-8 col-md-5">
+            <input type="search" name="keyword" class="form-control"
+                   placeholder="Rechercher par nom..."
+                   th:value="${keyword}">
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-outline-primary">Rechercher</button>
+            <a th:href="@{/index}" class="btn btn-outline-secondary">Réinitialiser</a>
+        </div>
+    </form>
 
     <div class="card shadow-sm">
         <div class="card-body">
@@ -28,7 +38,7 @@
                         <th>Nom</th>
                         <th>Prix</th>
                         <th>Quantité</th>
-                        <th>Action</th>
+                        <th>Actions</th>
                     </tr>
                     </thead>
                     <tbody>
@@ -43,12 +53,16 @@
                         <td th:text="${#numbers.formatDecimal(p.price, 1, 2)}"></td>
                         <td th:text="${p.quantity}"></td>
                         <td>
-                            <form th:action="@{/admin/delete(id=${p.id})}" method="post"
-                                  onsubmit="return confirm('Confirmer la suppression ?');">
-                                <button type="submit" class="btn btn-sm btn-danger">
-                                    Supprimer
-                                </button>
-                            </form>
+                            <div class="d-flex gap-2">
+                                <a th:href="@{/products/edit/{id}(id=${p.id})}"
+                                   class="btn btn-sm btn-warning">Modifier</a>
+                                <form th:action="@{/admin/delete(id=${p.id})}" method="post"
+                                      onsubmit="return confirm('Confirmer la suppression ?');">
+                                    <button type="submit" class="btn btn-sm btn-danger">
+                                        Supprimer
+                                    </button>
+                                </form>
+                            </div>
                         </td>
                     </tr>
                     </tbody>

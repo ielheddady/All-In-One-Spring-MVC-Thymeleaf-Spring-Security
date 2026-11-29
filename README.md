@@ -24,3 +24,8 @@ Au démarrage, les trois produits sont affichés dans la console :
 - Validation avec `@Valid` et `BindingResult`.
 - Affichage des erreurs dans Thymeleaf.
 - Enregistrement avec Spring Data JPA.
+### Étape 4 — Recherche et modification
+
+- Recherche par nom, sans distinction majuscule/minuscule.
+- Formulaire de modification.
+- Mise à jour des données existantes.
